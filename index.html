@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Consulting Services</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6fb;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      color: #2c5364;
+      margin-bottom: 10px;
+    }
+
+    .about {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .contact {
+      background: #2c5364;
+      color: white;
+      padding: 40px;
+      border-radius: 10px;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 12px;
+      background: #ffcc00;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #form-status {
+      margin-top: 15px;
+      display: none;
+      font-weight: bold;
+      color: #00ffcc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AI Consulting for Smart Businesses</h1>
+  <p>We help companies automate, optimize, and grow using AI-powered solutions.</p>
+</header>
+
+<section>
+  <h2 style="text-align:center; margin-bottom:30px;">Our Services</h2>
+
+  <div class="services">
+    <div class="card">
+      <h3>AI Strategy</h3>
+      <p>We analyze your business and define where AI can create maximum impact.</p>
+    </div>
+
+    <div class="card">
+      <h3>AI Development</h3>
+      <p>Custom chatbots, automation tools, and intelligent applications.</p>
+    </div>
+
+    <div class="card">
+      <h3>Process Automation</h3>
+      <p>Reduce manual work and improve efficiency with AI-driven workflows.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="about">
+    <h2>Why Choose Us?</h2>
+    <p>
+      We combine technical expertise with business understanding.
+      Our AI-first approach helps teams move faster and smarter.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="contact">
+    <h2>Contact Us</h2>
+    <p>Tell us about your project and we’ll get back to you.</p>
+
+    <!-- CONTACT FORM -->
+    <form id="contact-form" action="https://formspree.io/f/mrelpelv" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="form-status">✅ Thank you! Your message has been submitted successfully.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 AI Consulting Services
+</footer>
+
+<script>
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+        status.style.display = "block";
+        status.style.color = "#00ffcc";
+      } else {
+        status.style.display = "block";
+        status.style.color = "red";
+        status.innerText = "❌ Something went wrong. Please try again.";
+      }
+    } catch (error) {
+      status.style.display = "block";
+      status.style.color = "red";
+      status.innerText = "❌ Network error. Please try again later.";
+    }
+  });
+</script>
+
+</body>
+</html>
+
